@@ -5,17 +5,18 @@
     <aside class="about-left glass-effect">
         <div class="profile-header">
             <div class="profile-img-bubble">
-                <img 
-                    src="https://media.licdn.com/dms/image/v2/D4D35AQHcRnuHspr5VQ/profile-framedphoto-shrink_200_200/B4DZxl3udEHIAc-/0/1771235633207?e=1773864000&v=beta&t=r5Eb0NcZYspLkKP0XPAGcI8LNqfc6Fvh4SVcgpyWj_I" 
-                    alt="Emeric Cellier">
+                <img src="https://avatars.githubusercontent.com/u/102652005?v=4"
+                     alt="Emeric Cellier"
+                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="profile-avatar-initials" style="display:none;" aria-label="Emeric Cellier">EC</div>
             </div>
             <h2 class="neon-text">Emeric Cellier</h2>
-            <p class="role-badge">Futur Développeur Full-Stack</p>
+            <p class="role-badge"><%= t.about.role %></p>
         </div>
-        
+
         <div class="profile-body">
             <div class="bio-section">
-                <p>Passionné par le développement logiciel et l'architecture web, je construis mon parcours vers l'expertise Full-Stack. Autodidacte et rigoureux, j'aime transformer des problèmes complexes en solutions élégantes.</p>
+                <p><%= t.about.bio %></p>
             </div>
 
             <hr class="separator">
@@ -24,15 +25,15 @@
                 <div class="contact-item">
                     <span class="icon">📍</span>
                     <div class="contact-text">
-                        <label>Localisation</label>
-                        <p>Brest, France</p>
+                        <label><%= t.about.locationLabel %></label>
+                        <p><%= t.about.locationValue %></p>
                     </div>
                 </div>
 
                 <div class="contact-item">
                     <span class="icon">📞</span>
                     <div class="contact-text">
-                        <label>Téléphone</label>
+                        <label><%= t.about.phoneLabel %></label>
                         <p>07 69 96 09 16</p>
                     </div>
                 </div>
@@ -40,7 +41,7 @@
                 <div class="contact-item">
                     <span class="icon">✉️</span>
                     <div class="contact-text">
-                        <label>Email</label>
+                        <label><%= t.about.emailLabel %></label>
                         <p>emericcellier9740@gmail.com</p>
                     </div>
                 </div>
@@ -49,30 +50,48 @@
             <hr class="separator">
 
             <div class="skills-mini">
-                <h4>Langages</h4>
+                <h4><%= t.about.skillsTitle %></h4>
                 <div class="skill-groups">
-                    <div class="skill-tag web">Web: HTML/CSS, JS, PHP</div>
-                    <div class="skill-tag code">Logiciel: Python, Java (POO)</div>
+                    <div class="skill-tag web"><%= t.about.skillWebLabel %></div>
+                    <div class="skill-tag data"><%= t.about.skillDataLabel %></div>
+                    <div class="skill-tag code"><%= t.about.skillOtherLabel %></div>
                 </div>
             </div>
 
             <div class="tools-mini">
-                <h4>Outils & OS</h4>
+                <h4><%= t.about.toolsTitle %></h4>
                 <div class="tools-grid">
-                    <span>Linux (Bash)</span>
-                    <span>Git/GitHub</span>
-                    <span>VS Code</span>
-                    <span>SQL</span>
+                    <% t.about.toolsList.forEach(tool => { %>
+                        <span><%= tool %></span>
+                    <% }); %>
+                </div>
+            </div>
+
+            <div class="tools-mini">
+                <h4><%= t.about.methodTitle %></h4>
+                <div class="tools-grid">
+                    <% t.about.methodList.forEach(method => { %>
+                        <span><%= method %></span>
+                    <% }); %>
+                </div>
+            </div>
+
+            <div class="tools-mini">
+                <h4><%= t.about.interestsTitle %></h4>
+                <div class="tools-grid">
+                    <% t.about.interestsList.forEach(item => { %>
+                        <span><%= item %></span>
+                    <% }); %>
                 </div>
             </div>
         </div>
 
         <div class="profile-footer">
             <div class="social-grid">
-                <a href="https://www.linkedin.com/in/emeric-cellier" target="_blank" class="btn-social linkedin">
+                <a href="https://www.linkedin.com/in/emeric-cellier" target="_blank" rel="noopener noreferrer" class="btn-social linkedin">
                     LinkedIn
                 </a>
-                <a href="https://github.com/CyREME" target="_blank" class="btn-social github">
+                <a href="https://github.com/CyREME" target="_blank" rel="noopener noreferrer" class="btn-social github">
                     GitHub
                 </a>
             </div>
@@ -80,175 +99,85 @@
     </aside>
 
     <section class="about-right glass-effect">
-        
         <div class="about-section">
-            <h3 class="section-title">Expériences Professionnelles</h3>
+            <h3 class="section-title"><%= t.about.expTitle %></h3>
             <div class="timeline-container">
                 <div class="timeline-line"></div>
-                
-                <div class="timeline-item">
-                    <div class="timeline-date-box">2026</div>
-                    <div class="timeline-content">
-                        <h4>Stage - COTRANS AUTOMOBILES</h4>
-                        <p>Immersion vente de gros & réalisation de scripts Python.</p>
+                <% t.about.experiences.forEach(exp => { %>
+                    <div class="timeline-item">
+                        <div class="timeline-date-box"><%= exp.date %></div>
+                        <div class="timeline-content">
+                            <h4><%= exp.title %></h4>
+                            <% if (exp.period) { %>
+                                <p class="timeline-period"><%= exp.period %></p>
+                            <% } %>
+                            <p><%= exp.desc %></p>
+                        </div>
                     </div>
-                </div>
-
-                <div class="timeline-item">
-                    <div class="timeline-date-box">2025</div>
-                    <div class="timeline-content">
-                        <h4>Stage - ELECTRIC PLUS</h4>
-                        <p>Immersion vente de gros & réalisation de scripts Python.</p>
-                    </div>
-                </div>
-
-                <div class="timeline-item">
-                    <div class="timeline-date-box">2025</div>
-                    <div class="timeline-content">
-                        <h4>Job d'été - GSF</h4>
-                        <p>CDD - Agent de service.</p>
-                    </div>
-                </div>
-
-                <div class="timeline-item">
-                    <div class="timeline-date-box">2019</div>
-                    <div class="timeline-content">
-                        <h4>Stage - WALALI</h4>
-                        <p>Installation de produits domotiques.</p>
-                    </div>
-                </div>
+                <% }); %>
             </div>
         </div>
 
         <br>
 
         <div class="about-section">
-            <h3 class="section-title">Parcours Scolaire</h3>
+            <h3 class="section-title"><%= t.about.eduTitle %></h3>
             <div class="timeline-container">
                 <div class="timeline-line"></div>
-
-                <div class="timeline-item">
-                    <div class="timeline-date-box">2024-2026</div>
-                    <div class="timeline-content">
-                        <h4>BTS SIO</h4>
-                        <p>Charles de Foucauld, Brest.</p>
+                <% t.about.education.forEach(edu => { %>
+                    <div class="timeline-item">
+                        <div class="timeline-date-box"><%= edu.date %></div>
+                        <div class="timeline-content">
+                            <h4><%= edu.title %></h4>
+                            <p><%= edu.desc %></p>
+                        </div>
                     </div>
-                </div>
-
-                <div class="timeline-item">
-                    <div class="timeline-date-box">2022-2024</div>
-                    <div class="timeline-content">
-                        <h4>Licence Informatique</h4>
-                        <p>Université de La Réunion.</p>
-                    </div>
-                </div>
-
-                <div class="timeline-item">
-                    <div class="timeline-date-box">2021</div>
-                    <div class="timeline-content">
-                        <h4>Baccalauréat</h4>
-                        <p>Lycée Le Verger, La Réunion.</p>
-                    </div>
-                </div>
+                <% }); %>
             </div>
         </div>
 
         <br>
 
         <div class="about-section">
-            <h3 class="section-title">Projet d'Avenir</h3>
-            <div class="graph-container">
-                <svg class="graph-lines" width="100%" height="100%"></svg>
-                
-                <div class="node start-node" id="node-bts" 
-                    style="top: 50%; left: 5%;"
-                    data-info="BTS Services Informatiques aux Organisations" data-duree="Fin en 2026">BTS SIO</div>
+            <h3 class="section-title"><%= t.about.futureTitle %></h3>
+            <div class="career-tree" role="region" aria-label="<%= t.about.futureTitle %>">
+                <div class="career-col">
+                    <div class="career-node">
+                        <div class="career-node-title"><%= t.about.career.btsTitle %></div>
+                        <div class="career-node-sub"><%= t.about.career.btsSub %></div>
+                        <span class="career-node-badge"><%= t.about.career.btsBadge %></span>
+                    </div>
+                </div>
 
-                <div class="node branch-ubo" id="node-l3ubo" style="top: 20%; left: 30%;" 
-                    data-info="Licence Informatique - CDA (UBO)" data-duree="1 an">L3 UBO</div>
-                <div class="node branch-cesi" id="node-cesi" style="top: 50%; left: 30%;" 
-                    data-info="Bachelor Concepteur Développeur d’Applications" data-duree="1 an">CESI</div>
-                <div class="node branch-lp" id="node-lp" style="top: 80%; left: 30%;" 
-                    data-info="Licence pro Développeur Full Stack" data-duree="1 an">LP Full Stack</div>
+                <div class="career-connector" aria-hidden="true"></div>
 
-                <div class="node branch-master" id="node-iliade" style="top: 10%; left: 65%;" 
-                    data-info="Parcours Ingénierie du logiciel, applications aux données environnementales" data-duree="2 ans">Master ILIADE</div>
-                <div class="node branch-master" id="node-siia" style="top: 30%; left: 65%;" 
-                    data-info="Parcours Systèmes Interactifs, Intelligents et Autonomes" data-duree="2 ans">Master SIIA</div>
+                <div class="career-col">
+                    <div class="career-node is-current">
+                        <div class="career-node-title"><%= t.about.career.l3Title %></div>
+                        <div class="career-node-sub"><%= t.about.career.l3Sub %></div>
+                        <span class="career-node-badge"><%= t.about.career.l3Badge %></span>
+                    </div>
+                </div>
+
+                <div class="career-connector" aria-hidden="true"></div>
+
+                <div class="career-col career-choice-col">
+                    <div class="career-choice-label"><%= t.about.career.masterChoiceLabel %></div>
+                    <div class="career-node is-target">
+                        <div class="career-node-title"><%= t.about.career.m1Title %></div>
+                        <div class="career-node-sub"><%= t.about.career.m1Sub %></div>
+                        <span class="career-node-badge"><%= t.about.career.targetBadge %></span>
+                    </div>
+                    <div class="career-or-divider"><span><%= t.about.career.orLabel %></span></div>
+                    <div class="career-node is-target">
+                        <div class="career-node-title"><%= t.about.career.m2Title %></div>
+                        <div class="career-node-sub"><%= t.about.career.m2Sub %></div>
+                        <span class="career-node-badge"><%= t.about.career.targetBadge %></span>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
 </main>
-
-<div id="graph-tooltip" class="glass-effect">
-    <h4 id="tooltip-title"></h4>
-    <p id="tooltip-duration"></p>
-</div>
-
-<script>
-document.addEventListener('DOMContentLoaded', () => {
-    const svg = document.querySelector('.graph-lines');
-    const container = document.querySelector('.graph-container');
-    const tooltip = document.getElementById('graph-tooltip');
-    const nodes = document.querySelectorAll('.node');
-
-    function drawLine(startId, endId) {
-        const startEl = document.getElementById(startId);
-        const endEl = document.getElementById(endId);
-        const container = document.querySelector('.graph-container');
-        
-        if (!startEl || !endEl || !container) return;
-
-        // Calcul des positions relatives au conteneur
-        // x1 : On retire 2px pour bien coller à la bordure gauche
-        const x1 = startEl.offsetLeft + startEl.offsetWidth - 2;
-        // y1 : On retire 5px pour faire remonter le trait au milieu exact
-        const y1 = startEl.offsetTop + (startEl.offsetHeight / 2) - 8;
-
-        const x2 = endEl.offsetLeft - 2;
-        const y2 = endEl.offsetTop + (endEl.offsetHeight / 2) - 8;
-
-        const svg = document.querySelector('.graph-lines');
-        const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
-        const cp1x = x1 + (x2 - x1) / 2; 
-        const pathData = `M ${x1} ${y1} C ${cp1x} ${y1}, ${cp1x} ${y2}, ${x2} ${y2}`;
-        
-        path.setAttribute("d", pathData);
-        path.setAttribute("class", "graph-path");
-        svg.appendChild(path);
-    }
-
-    function initGraph() {
-        if (!svg) return;
-        svg.innerHTML = '';
-        drawLine('node-bts', 'node-l3ubo');
-        drawLine('node-bts', 'node-cesi');
-        drawLine('node-bts', 'node-lp');
-        drawLine('node-l3ubo', 'node-iliade');
-        drawLine('node-l3ubo', 'node-siia');
-    }
-
-    // On attend que les polices et le layout soient chargés
-    window.addEventListener('load', initGraph);
-    window.addEventListener('resize', initGraph);
-    // Petit fallback de sécurité
-    setTimeout(initGraph, 500);
-
-    // Tooltip
-    nodes.forEach(node => {
-        node.addEventListener('mouseenter', () => {
-            tooltip.style.display = 'block';
-            document.getElementById('tooltip-title').textContent = node.getAttribute('data-info');
-            document.getElementById('tooltip-duration').textContent = "Durée : " + node.getAttribute('data-duree');
-        });
-        node.addEventListener('mousemove', (e) => {
-            tooltip.style.left = (e.clientX + 15) + 'px';
-            tooltip.style.top = (e.clientY - tooltip.offsetHeight - 15) + 'px';
-        });
-        node.addEventListener('mouseleave', () => tooltip.style.display = 'none');
-    });
-});
-</script>
-
 
 <%- include('partials/footer') %>

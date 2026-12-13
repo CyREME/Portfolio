@@ -3,32 +3,83 @@
 
 <main class="projects-container">
     <div class="projects-header glass-effect">
-        <h1 class="neon-text">Mes Réalisations</h1>
-        <p>Découvrez mes projets techniques, situations professionnelles et réalisations académiques.</p>
+        <h1 class="neon-text"><%= t.projects.heading %></h1>
+        <p><%= t.projects.subtitle %></p>
     </div>
 
     <div class="projects-grid">
-        
         <div class="project-card glass-effect">
-            <div class="card-badge">BTS SIO</div>
+            <div class="card-badge"><%= t.projects.featuredBadge %></div>
             <div class="card-content">
-                <h3>Présentation E5</h3>
-                <p class="project-subtitle">Support et mise à disposition de services informatiques</p>
-                <p class="project-description">
-                    Ce portfolio regroupe l'ensemble des situations professionnelles que j'ai conçues durant mon cursus académique et mes stages chez <strong>Electric Plus</strong> et <strong>Cotrans Automobile</strong>.
-                    Il constitue une preuve concrète des compétences techniques et méthodologiques que j'ai acquises, allant de l'automatisation de flux de données au développement de plateformes web sécurisées.
-                </p>
+                <h3><%= t.projects.featuredTitle %></h3>
+                <p class="project-subtitle"><%= t.projects.featuredSubtitle %></p>
+                <p class="project-description"><%= t.projects.featuredDesc %></p>
                 <div class="project-tags">
-                    <span>Expertise SLAM</span>
-                    <span>Réalisations Stages</span>
+                    <% t.projects.featuredTags.forEach(tag => { %>
+                        <span><%= tag %></span>
+                    <% }); %>
                 </div>
-                <a href="/projets/e5-bts-sio" class="btn-neon">Consulter le dossier</a>
+                <a href="/projets/e5-bts-sio" class="btn-neon"><%= t.projects.featuredCta %></a>
             </div>
         </div>
+    </div>
 
-        
+    <section class="projects-section-heading">
+        <h2 class="neon-text"><%= t.projects.githubTitle %> (<%= githubProjects.length %>)</h2>
+        <div class="projects-filters" id="github-filters">
+            <button type="button" class="filter-pill active" data-lang="all"><%= t.projects.allFilter %></button>
+            <% languages.forEach(language => { %>
+                <button type="button" class="filter-pill" data-lang="<%= language %>"><%= language %></button>
+            <% }); %>
+        </div>
+    </section>
 
+    <div class="projects-grid" id="github-projects-grid">
+        <% githubProjects.forEach(project => { %>
+            <article class="project-card glass-effect" data-language="<%= project.language %>">
+                <div class="card-badge"><%= project.badge %></div>
+                <div class="card-content">
+                    <h3><%= project.displayName %></h3>
+                    <p class="project-subtitle"><%= project.name %></p>
+                    <p class="project-description"><%= project.description %></p>
+                    <div class="project-tags">
+                        <% project.tags.forEach(tag => { %>
+                            <span><%= tag %></span>
+                        <% }); %>
+                    </div>
+                    <div class="project-meta-row">
+                        <span><%= t.projects.updatedPrefix %> <%= new Date(project.updatedAt).toLocaleDateString(lang === 'en' ? 'en-US' : 'fr-FR') %></span>
+                        <% if (project.stars > 0) { %>
+                            <span>★ <%= project.stars %></span>
+                        <% } %>
+                    </div>
+                    <a href="<%= project.url %>" target="_blank" rel="noopener noreferrer" class="btn-neon" style="margin-top: 1rem;">
+                        <%= t.projects.viewRepo %>
+                    </a>
+                </div>
+            </article>
+        <% }); %>
     </div>
 </main>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const filterButtons = document.querySelectorAll('#github-filters .filter-pill');
+    const projectCards = document.querySelectorAll('#github-projects-grid .project-card');
+
+    filterButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const selected = btn.getAttribute('data-lang');
+            filterButtons.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            projectCards.forEach(card => {
+                const cardLang = card.getAttribute('data-language');
+                card.style.display = (selected === 'all' || cardLang === selected) ? 'flex' : 'none';
+            });
+        });
+    });
+});
+</script>
 
 <%- include('../partials/footer') %>

@@ -3,6 +3,8 @@ const path = require('path');
 const app = express();
 const port = process.env.PORT || 3000;
 const fs = require('fs');
+const { getGitHubProjects } = require('./lib/github');
+const { getTranslations } = require('./lib/i18n');
 
 // Configuration de EJS
 app.set('view engine', 'ejs');
@@ -11,14 +13,32 @@ app.set('views', path.join(__dirname, 'views'));
 // Fichiers statiques
 app.use(express.static(path.join(__dirname, 'public')));
 
+// Middleware i18n (FR par défaut, bascule via ?lang=en|fr mémorisée en cookie)
+app.use((req, res, next) => {
+    let lang = 'fr';
+    const cookieHeader = req.headers.cookie || '';
+    const match = cookieHeader.match(/(?:^|;\s*)lang=(fr|en)\b/);
+    if (match) {
+        lang = match[1];
+    }
+    if (req.query.lang === 'fr' || req.query.lang === 'en') {
+        lang = req.query.lang;
+        res.setHeader('Set-Cookie', `lang=${lang}; Path=/; Max-Age=2592000; SameSite=Lax`);
+    }
+    res.locals.lang = lang;
+    res.locals.t = getTranslations(lang);
+    res.locals.currentPath = req.path;
+    next();
+});
+
 // Route Accueil
 app.get('/', (req, res) => {
-    res.render('index', { pageTitle: 'Accueil' });
+    res.render('index', { pageTitle: res.locals.t.home.pageTitle });
 });
 
 // Route pour la page A propos de moi
 app.get('/a-propos', (req, res) => {
-    res.render('a-propos', { pageTitle: 'A propos de moi' });
+    res.render('a-propos', { pageTitle: res.locals.t.about.pageTitle });
 });
 
 // Route pour la page Mentions Légales & RGPD
@@ -27,9 +47,14 @@ app.get('/rgpd', (req, res) => {
 });
 
 // Route pour la page listant tous les projets
-app.get('/projets', (req, res) => {
-    // On ajoute 'projets/' devant le nom du fichier
-    res.render('projets/list-projets', { pageTitle: 'Mes Projets' });
+app.get('/projets', async (req, res) => {
+    const githubProjects = await getGitHubProjects(res.locals.lang);
+    const languages = [...new Set(githubProjects.map(p => p.language).filter(Boolean))];
+    res.render('projets/list-projets', {
+        pageTitle: res.locals.t.projects.pageTitle,
+        githubProjects,
+        languages
+    });
 });
 
 // Route pour le menu principal E5

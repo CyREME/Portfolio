@@ -1,20 +1,24 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="<%= lang %>">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mon Portfolio E5 - <%= pageTitle %></title>
+    <title><%= t.siteTitlePrefix %> - <%= pageTitle %></title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
     <header id="main-header">
         <nav>
             <ul class="navbar">
-                <li><a href="/">Accueil</a></li>
-                <li><a href="/projets">Mes Projets</a></li>
-                <li><a href="/a-propos">A propos de moi</a></li>
-
+                <li><a href="/"><%= t.nav.home %></a></li>
+                <li><a href="/projets"><%= t.nav.projects %></a></li>
+                <li><a href="/a-propos"><%= t.nav.about %></a></li>
             </ul>
+            <a href="<%= currentPath %>?lang=<%= lang === 'fr' ? 'en' : 'fr' %>"
+               class="lang-toggle-btn"
+               title="<%= t.nav.switchTitle %>"
+               aria-label="<%= t.nav.switchTitle %>"><%= t.nav.switchLabel %></a>
         </nav>
     </header>
 
@@ -23,14 +27,14 @@
         const header = document.getElementById('main-header');
 
         window.addEventListener('scroll', () => {
-            let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-            if (scrollTop > lastScrollTop && scrollTop > 50) {
-                // On scrolle vers le bas : on cache le header en le remontant
+            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            header.classList.toggle('scrolled', scrollTop > 20);
+
+            if (scrollTop > lastScrollTop && scrollTop > 60) {
                 header.style.transform = 'translateY(-100%)';
             } else {
-                // On scrolle vers le haut : on affiche le header
                 header.style.transform = 'translateY(0)';
             }
-            lastScrollTop = scrollTop <= 0 ? 0 : scrollTop; // Pour la compatibilité mobile
+            lastScrollTop = scrollTop <= 0 ? 0 : scrollTop;
         });
     </script>
