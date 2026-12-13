@@ -1,0 +1,59 @@
+<%- include('partials/header') %>
+
+    <div class="halo-bg"></div>
+
+    <main class="accueil-hero">
+        <h1>Bienvenue</h1>
+        <h2>Ici vous trouverez <span id="typewriter-text"></span><span class="cursor">|</span></h2>
+    </main>
+
+    <script>
+        
+
+        /* --- 2. EFFET MACHINE À ÉCRIRE --- */
+        const textElement = document.getElementById('typewriter-text');
+        const words = [
+            "mes projets.",
+            "des info sur moi.",
+            "mon CV.",
+            "de quoi me contacter."
+        ];
+        
+        let wordIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+
+        function type() {
+            const currentWord = words[wordIndex];
+            
+            if (isDeleting) {
+                textElement.textContent = currentWord.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                textElement.textContent = currentWord.substring(0, charIndex + 1);
+                charIndex++;
+            }
+
+            // Vitesse de frappe (plus rapide pour effacer)
+            let typeSpeed = isDeleting ? 50 : 100;
+
+            // Si le mot est fini d'être tapé
+            if (!isDeleting && charIndex === currentWord.length) {
+                typeSpeed = 2000; // On fait une pause de 2s à la fin du mot
+                isDeleting = true;
+            } 
+            // Si le mot est totalement effacé
+            else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                wordIndex = (wordIndex + 1) % words.length; // On passe au mot suivant
+                typeSpeed = 500; // Petite pause avant de retaper
+            }
+
+            setTimeout(type, typeSpeed);
+        }
+
+        // Lancement de l'animation au chargement
+        document.addEventListener("DOMContentLoaded", type);
+    </script>
+
+<%- include('partials/footer') %>

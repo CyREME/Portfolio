@@ -1,0 +1,18 @@
+<%- include('../partials/header') %>
+
+<main>
+    <article>
+        <h1><%= article.titre %></h1>
+        <img src="<%= article.image %>" alt="<%= article.titre %>" style="max-width: 100%; height: auto;">
+        
+        <div class="contenu-article">
+            <%- contenuBrut %>
+        </div>
+        
+    </article>
+    
+    <br>
+    <a href="/articles">Retour à la liste des articles</a>
+</main>
+
+<%- include('../partials/footer') %>

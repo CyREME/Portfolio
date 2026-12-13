@@ -1,0 +1,196 @@
+<%- include('../../partials/header') %>
+<div class="halo-bg"></div>
+
+<style>    
+    .serpentin-wrapper {
+        height: 1800px; /* À ajuster selon le nombre de lignes */
+    }
+</style>
+
+<main class="e5-detail-container">
+
+    <div class="back-button-container">
+        <button onclick="history.back()" class="btn-back">
+            <span class="arrow">←</span> Retour
+        </button>
+    </div>
+
+    <div class="e5-title">
+        <h1 class="neon-text">Réalisation Stage - 1ère Année</h1>
+        <p>ELECTRIC PLUS</p>
+        <p>Mai - Juin (2025)</p>
+
+        <div class="e5-title-details">
+            <p>Réalisation de scripts dans le but ayant un impact sur la chaine de production de l'entreprise.</p>
+        </div>
+    </div>
+    
+    <div class="serpentin-wrapper">
+        <svg class="serpentin-svg" viewBox="0 0 1000 1500" preserveAspectRatio="none">
+            <path id="serpentin-path" 
+                  d="M 100 100 
+                     L 800 100 
+                     A 150 150 0 0 1 800 400 
+                     L 200 400 
+                     A 150 150 0 0 0 200 700 
+                     L 800 700
+                     A 150 150 0 0 1 800 1000
+                     L 200 1000
+                     A 150 150 0 0 0 200 1300
+                     L 900 1300" 
+                  fill="none" stroke="rgba(140, 0, 255, 0.4)" stroke-width="5" stroke-dasharray="15"/>
+        </svg>
+
+        <div class="serpentin-step" style="top: 120px;">
+            <div class="dot-section">
+                <div class="big-dot">1</div>
+                <span class="skill-title">Patrimoine</span>
+            </div>
+            <div class="linked-images-container" style="left: 395px;gap: 40px;">
+                <img src="/img/presentation/Image_Realisation/Stage_1/Rea 1/Patrimoine/fichier_en_sortie.png" 
+                     class="zoomable" 
+                     data-skill="Gérer le patrimoine" 
+                     data-desc="Ficher de sortie (PDF-to-PNG).">
+
+                <img src="/img/presentation/Image_Realisation/Stage_1/Rea 1/Patrimoine/structure_de_l_application.png" 
+                     class="zoomable" 
+                     data-skill="Gérer le patrimoine" 
+                     data-desc="Structure de l'application.">
+            </div>
+        </div>
+
+        <div class="serpentin-step" style="top: 290px; right: -23px; flex-direction: row-reverse;">
+            <div class="dot-section" style="flex-direction: row-reverse;">
+                <div class="big-dot">2</div>
+                <span class="skill-title">Incident</span>
+            </div>
+            <div class="linked-images-container" style="right: 230px;top: 220px;flex-direction: row-reverse;">
+                <img src="/img/presentation/Image_Realisation/Stage_1/Rea 1/Incident/interface_gui.png" 
+                     class="zoomable" 
+                     data-skill="Réponse aux incidents" 
+                     data-desc="Interface graphique de l'application (PDF-to-PNG).">
+                
+                <img src="/img/presentation/Image_Realisation/Stage_1/Rea 2/Service/interface_gui.png" 
+                     class="zoomable"
+                     data-skill="Service" 
+                     data-desc="Interface graphique de l'application(PDF-to-XLSX).">
+
+                <img src="/img/presentation/Image_Realisation/Stage_1/Rea 2/Incident/fichier_entree.png" 
+                     class="zoomable" 
+                     data-skill="Réponse aux incidents" 
+                     data-desc="Fichier d'entrée (PDF-to-XLSX).">
+
+                <img src="/img/presentation/Image_Realisation/Stage_1/Rea 2/Incident/fichier_sorti.png" 
+                     class="zoomable" 
+                     data-skill="Réponse aux incidents" 
+                     data-desc="Fichier de sortie (PDF-to-XLSX).">
+            </div>
+        </div>
+
+        <div class="serpentin-step" style="top: 652px;left: -18px;">
+            <div class="dot-section">
+                <div class="big-dot">3</div>
+                <span class="skill-title">Projet</span>
+            </div>
+            <div class="linked-images-container" style="left: 52px;top: 214px;gap: 50px;">
+                <img src="/img/presentation/Image_Realisation/Stage_1/Rea 1/Projet/schema_du_procede.png" 
+                     class="zoomable" 
+                     data-skill="Travailer en projet" 
+                     data-desc="Schéma du procédé de conversion (PDF-to-PNG)."
+                     style="
+                        position: relative;
+                        right: -12px;
+                        top: -40px;
+                    ">
+
+                <img src="/img/presentation/Image_Realisation/Stage_1/Rea 2/Projet/1_grayscale.png" 
+                     class="zoomable" 
+                     data-skill="Travailer en projet" 
+                     data-desc="Application d'échelle de gris (PDF-to-XLSX).">
+                     
+                <img src="/img/presentation/Image_Realisation/Stage_1/Rea 2/Projet/2_threshold.png" 
+                     class="zoomable" 
+                     data-skill="Travailer en projet" 
+                     data-desc="Application du seuillage (PDF-to-XLSX).">
+                     
+                <img src="/img/presentation/Image_Realisation/Stage_1/Rea 2/Projet/3_inverted.png" 
+                     class="zoomable" 
+                     data-skill="Travailer en projet" 
+                     data-desc="Inversion des couleurs (PDF-to-XLSX).">
+                     
+                <img src="/img/presentation/Image_Realisation/Stage_1/Rea 2/Projet/3b_dilated.png" 
+                     class="zoomable" 
+                     data-skill="Travailer en projet" 
+                     data-desc="Dilatation de la couleur blanche (PDF-to-XLSX)."
+                     style="
+                        position: relative;
+                        right: 5px;
+                        top: 35px;
+                    ">
+            </div>
+        </div>
+
+        <div class="serpentin-step" style="left: 1058px;top: 1034px;">
+            <div class="dot-section" style="flex-direction: row-reverse;">
+                <div class="big-dot">4</div>
+                <span class="skill-title">Service</span>
+            </div>
+            <div class="linked-images-container" style="left: -634px;top: 193px;flex-direction: row-reverse;">
+                <img src="/img/presentation/Image_Realisation/Stage_1/Rea 2/Service/interface_gui.png" 
+                     class="zoomable"
+                     data-skill="Service" 
+                     data-desc="Interface graphique de l'application(PDF-to-XLSX).">
+
+                <img src="/img/presentation/Image_Realisation/Stage_1/Rea 1/Incident/interface_gui.png" 
+                     class="zoomable" 
+                     data-skill="Service" 
+                     data-desc="Interface graphique de l'application (PDF-to-PNG).">
+            </div>
+        </div>
+
+        <div class="serpentin-step" style="left: -14px;top: 1374px;">
+            <div class="dot-section" style="flex-direction: row-reverse;">
+                <div class="big-dot">5</div>
+                <span class="skill-title">Dev Pro</span>
+            </div>
+            <div class="linked-images-container" style="right: 186px;top: 215px;flex-direction: row-reverse;gap: 40px;">
+                <img src="/img/presentation/Image_Realisation/Stage_1/Rea 2/Dev Pro/6_rectangles_3317.png" 
+                class="zoomable"
+                data-skill="Dev Pro" 
+                data-desc="Recherche de tous les rectangles de la même taille que le plus grand (PDF-to-XLSX).">
+                
+                <img src="/img/presentation/Image_Realisation/Stage_1/Rea 2/Dev Pro/5_largest_rectangle.png" 
+                class="zoomable"
+                data-skill="Dev Pro" 
+                data-desc="Recherche du rectangle le plus grand (PDF-to-XLSX).">
+
+                <img src="/img/presentation/Image_Realisation/Stage_1/Rea 2/Dev Pro/4_all_contours.png" 
+                class="zoomable"
+                data-skill="Dev Pro" 
+                data-desc="Détection de tous les contours présents (PDF-to-XLSX).">
+                
+                
+                <img src="/img/presentation/Image_Realisation/Stage_1/Rea 1/Dev Pro/code_decoupage_pdf.png" 
+                     class="zoomable"
+                     data-skill="Dev Pro" 
+                     data-desc="Code de découpage d'une page PDF (PDF-to-PNG).">
+
+            </div>
+        </div>
+
+        <div id="zoom-modal" class="modal">
+            <span class="close-modal">&times;</span>
+            <div class="modal-content-wrapper">
+                <div id="modal-skill-info" class="modal-side-text">
+                    </div>
+                
+                <div class="modal-image-container">
+                    <img class="modal-content" id="img-zoom">
+                </div>
+            </div>
+        </div>
+
+        </div>
+</main>
+
+<%- include('../../partials/footer') %>

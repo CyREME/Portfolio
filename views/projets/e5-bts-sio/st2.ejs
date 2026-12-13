@@ -1,0 +1,149 @@
+<%- include('../../partials/header') %>
+<div class="halo-bg"></div>
+
+<style>
+    .serpentin-wrapper {
+        height: 1800px; /* À ajuster selon le nombre de lignes */
+    }
+</style>
+
+<main class="e5-detail-container">
+
+    <div class="back-button-container">
+        <button onclick="history.back()" class="btn-back">
+            <span class="arrow">←</span> Retour
+        </button>
+    </div>
+    <div class="e5-title">
+        <h1 class="neon-text">Réalisation Stage - 2ème Année</h1>
+        <p>COTRANS AUTOMOBILES</p>
+        <p>Janvier - Février (2026)</p>
+
+        <div class="e5-title-details">
+            <p>Réalisation d'un Site Outil pour le service support informatique de l'entreprise.</p>
+        </div>
+    </div>
+    
+    <div class="serpentin-wrapper">
+        <svg class="serpentin-svg" viewBox="0 0 1000 1500" preserveAspectRatio="none">
+            <path id="serpentin-path" 
+                  d="M 100 100 
+                     L 800 100 
+                     A 150 150 0 0 1 800 400 
+                     L 200 400 
+                     A 150 150 0 0 0 200 700 
+                     L 800 700
+                     A 150 150 0 0 1 800 1000
+                     L 200 1000
+                     A 150 150 0 0 0 200 1300
+                     L 900 1300" 
+                  fill="none" stroke="rgba(140, 0, 255, 0.4)" stroke-width="5" stroke-dasharray="15"/>
+        </svg>
+
+        <div class="serpentin-step" style="top: 120px;left: -30px;">
+            <div class="dot-section">
+                <div class="big-dot">1</div>
+                <span class="skill-title">Patrimoine</span>
+            </div>
+            <div class="linked-images-container" style="left: 420px;gap: 40px;">
+                <img src="/img/presentation/Image_Realisation/Stage_2/Patrimoine/module_de_generation_de_mdp.png" 
+                     class="zoomable" 
+                     data-skill="Gérer le patrimoine" 
+                     data-desc="Module de génération de mot de passe.">
+                
+                <img src="/img/presentation/Image_Realisation/Stage_2/Projet/module_annuaire.png" 
+                     class="zoomable" 
+                     data-skill="Gérer le patrimoine"
+                     data-desc="Module de l'annuaire.">
+            </div>
+        </div>
+
+        <div class="serpentin-step" style="right: -30px;top: 300px;flex-direction: row-reverse;">
+            <div class="dot-section" style="flex-direction: row-reverse;">
+                <div class="big-dot">2</div>
+                <span class="skill-title">Incident</span>
+            </div>
+            <div class="linked-images-container" style="right: 547px;top: 211px;flex-direction: row-reverse;">
+                <img src="/img/presentation/Image_Realisation/Stage_2/Projet/module_annuaire.png" 
+                     class="zoomable" 
+                     data-skill="Réponse aux incidents"
+                     data-desc="Module de l'annuaire.">
+            </div>
+        </div>
+
+        <div class="serpentin-step" style="top: 652px;left: -18px;">
+            <div class="dot-section">
+                <div class="big-dot">3</div>
+                <span class="skill-title">Projet</span>
+            </div>
+            <div class="linked-images-container" style="left: 521px;top: 217px;gap: 50px;">
+                
+                
+                <img src="/img/presentation/Image_Realisation/Stage_2/Dev Pro/structure.png" 
+                     class="zoomable"
+                     data-skill="Travail en projet" 
+                     data-desc="Structure du projet.">
+
+            </div>
+        </div>
+
+        <div class="serpentin-step" style="left: 1058px;top: 1024px;">
+            <div class="dot-section" style="flex-direction: row-reverse;">
+                <div class="big-dot">4</div>
+                <span class="skill-title">Service</span>
+            </div>
+            <div class="linked-images-container" style="left: -893px;top: 203px;flex-direction: row-reverse;gap: 50px;">
+                <img src="/img/presentation/Image_Realisation/Stage_2/Service/module_de_test_de_mdp.png" 
+                     class="zoomable"
+                     data-skill="Service" 
+                     data-desc="Module de test de mot de passe.">
+
+                <img src="/img/presentation/Image_Realisation/Stage_2/Dev Pro/module_de_generation_de_mdp.png" 
+                class="zoomable"
+                data-skill="Service" 
+                data-desc="Module de génération de mot de passe.">
+
+                <img src="/img/presentation/Image_Realisation/Stage_2/Projet/module_annuaire.png" 
+                     class="zoomable" 
+                     data-skill="Réponse aux incidents"
+                     data-desc="Module de l'annuaire.">
+
+                <img src="/img/presentation/Image_Realisation/Stage_2/Incident/barre_de_navigation.png" 
+                     class="zoomable" 
+                     data-skill="Service" 
+                     data-desc="Barre de navigation."
+                     style="
+                        width: 6%;
+                    ">
+
+            </div>
+        </div>
+
+        <div class="serpentin-step" style="left: -54px;top: 1374px;">
+            <div class="dot-section" style="flex-direction: row-reverse;">
+                <div class="big-dot">5</div>
+                <span class="skill-title">Dev Pro</span>
+            </div>
+            <div class="linked-images-container" style="right: 465px;top: 214px;flex-direction: row-reverse;gap: 40px;">
+
+                <img src="/img/presentation/Image_Realisation/Stage_2/Dev Pro/module_de_generation_de_mdp.png" 
+                class="zoomable"
+                data-skill="Dev Pro" 
+                data-desc="Module de génération de mot de passe.">
+            </div>
+        </div>
+
+        <div id="zoom-modal" class="modal">
+            <span class="close-modal">&times;</span>
+            <div class="modal-content-wrapper">
+                <div id="modal-skill-info" class="modal-side-text"></div>
+                <div class="modal-image-container">
+                    <img class="modal-content" id="img-zoom">
+                </div>
+            </div>
+        </div>
+
+    </div>
+</main>
+
+<%- include('../../partials/footer') %>

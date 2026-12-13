@@ -1,0 +1,75 @@
+<%- include('../../partials/header') %>
+<div class="halo-bg"></div>
+
+<main class="e5-detail-container">
+    <h1 class="neon-text">Dossier de Réalisations - <%= projet.titre %></h1>
+    
+    <div class="serpentin-wrapper">
+        <svg class="serpentin-svg" viewBox="0 0 1000 1500" preserveAspectRatio="none">
+            <path id="serpentin-path" 
+                  d="M 100 100 
+                     L 800 100 
+                     A 150 150 0 0 1 800 400 
+                     L 200 400 
+                     A 150 150 0 0 0 200 700 
+                     L 800 700
+                     A 150 150 0 0 1 800 1000
+                     L 200 1000
+                     A 150 150 0 0 0 200 1300
+                     L 900 1300" 
+                  fill="none" stroke="rgba(140, 0, 255, 0.4)" stroke-width="5" stroke-dasharray="15"/>
+        </svg>
+
+        <div class="serpentin-step" style="top: 100px; left: 100px;">
+            <div class="dot-section">
+                <div class="big-dot">1</div>
+                <div class="label-connector"></div>
+                <span class="skill-title">Patrimoine</span>
+            </div>
+        </div>
+
+        <img src="/img/projets/patrimoine.jpg" class="zoomable" data-skill="Gérer le patrimoine informatique" style="position: absolute; left: 200px; top: 90px;">
+        
+        <div class="serpentin-step" style="top: 100px; left: 980px;">
+            <div class="dot-section">
+                <div class="big-dot">2</div>
+                <div class="label-connector"></div>
+                <span class="skill-title">Incidents</span>
+            </div>
+        </div>
+
+        <div class="serpentin-step" style="top: 400px; left: 200px;">
+            <div class="dot-section">
+                <div class="big-dot">3</div>
+                <div class="label-connector"></div>
+                <span class="skill-title">En ligne</span>
+            </div>
+        </div>
+
+        <div class="serpentin-step" style="top: 700px; left: 980px;">
+            <div class="dot-section">
+                <div class="big-dot">4</div>
+                <div class="label-connector"></div>
+                <span class="skill-title">Projet</span>
+            </div>
+        </div>
+
+        <div class="serpentin-step" style="top: 1000px; left: 200px;">
+            <div class="dot-section">
+                <div class="big-dot">5</div>
+                <div class="label-connector"></div>
+                <span class="skill-title">Service</span>
+            </div>
+        </div>
+
+        <div class="serpentin-step" style="top: 1300px; left: 1060px;">
+            <div class="dot-section">
+                <div class="big-dot">6</div>
+                <div class="label-connector"></div>
+                <span class="skill-title">Dev Pro</span>
+            </div>
+        </div>
+    </div>
+</main>
+
+<%- include('../../partials/footer') %>

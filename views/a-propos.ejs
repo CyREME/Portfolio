@@ -1,0 +1,254 @@
+<%- include('partials/header') %>
+<div class="halo-bg"></div>
+
+<main class="about-container">
+    <aside class="about-left glass-effect">
+        <div class="profile-header">
+            <div class="profile-img-bubble">
+                <img 
+                    src="https://media.licdn.com/dms/image/v2/D4D35AQHcRnuHspr5VQ/profile-framedphoto-shrink_200_200/B4DZxl3udEHIAc-/0/1771235633207?e=1773864000&v=beta&t=r5Eb0NcZYspLkKP0XPAGcI8LNqfc6Fvh4SVcgpyWj_I" 
+                    alt="Emeric Cellier">
+            </div>
+            <h2 class="neon-text">Emeric Cellier</h2>
+            <p class="role-badge">Futur Développeur Full-Stack</p>
+        </div>
+        
+        <div class="profile-body">
+            <div class="bio-section">
+                <p>Passionné par le développement logiciel et l'architecture web, je construis mon parcours vers l'expertise Full-Stack. Autodidacte et rigoureux, j'aime transformer des problèmes complexes en solutions élégantes.</p>
+            </div>
+
+            <hr class="separator">
+
+            <div class="contact-card">
+                <div class="contact-item">
+                    <span class="icon">📍</span>
+                    <div class="contact-text">
+                        <label>Localisation</label>
+                        <p>Brest, France</p>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <span class="icon">📞</span>
+                    <div class="contact-text">
+                        <label>Téléphone</label>
+                        <p>07 69 96 09 16</p>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <span class="icon">✉️</span>
+                    <div class="contact-text">
+                        <label>Email</label>
+                        <p>emericcellier9740@gmail.com</p>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="separator">
+
+            <div class="skills-mini">
+                <h4>Langages</h4>
+                <div class="skill-groups">
+                    <div class="skill-tag web">Web: HTML/CSS, JS, PHP</div>
+                    <div class="skill-tag code">Logiciel: Python, Java (POO)</div>
+                </div>
+            </div>
+
+            <div class="tools-mini">
+                <h4>Outils & OS</h4>
+                <div class="tools-grid">
+                    <span>Linux (Bash)</span>
+                    <span>Git/GitHub</span>
+                    <span>VS Code</span>
+                    <span>SQL</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="profile-footer">
+            <div class="social-grid">
+                <a href="https://www.linkedin.com/in/emeric-cellier" target="_blank" class="btn-social linkedin">
+                    LinkedIn
+                </a>
+                <a href="https://github.com/CyREME" target="_blank" class="btn-social github">
+                    GitHub
+                </a>
+            </div>
+        </div>
+    </aside>
+
+    <section class="about-right glass-effect">
+        
+        <div class="about-section">
+            <h3 class="section-title">Expériences Professionnelles</h3>
+            <div class="timeline-container">
+                <div class="timeline-line"></div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-date-box">2026</div>
+                    <div class="timeline-content">
+                        <h4>Stage - COTRANS AUTOMOBILES</h4>
+                        <p>Immersion vente de gros & réalisation de scripts Python.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-date-box">2025</div>
+                    <div class="timeline-content">
+                        <h4>Stage - ELECTRIC PLUS</h4>
+                        <p>Immersion vente de gros & réalisation de scripts Python.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-date-box">2025</div>
+                    <div class="timeline-content">
+                        <h4>Job d'été - GSF</h4>
+                        <p>CDD - Agent de service.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-date-box">2019</div>
+                    <div class="timeline-content">
+                        <h4>Stage - WALALI</h4>
+                        <p>Installation de produits domotiques.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <br>
+
+        <div class="about-section">
+            <h3 class="section-title">Parcours Scolaire</h3>
+            <div class="timeline-container">
+                <div class="timeline-line"></div>
+
+                <div class="timeline-item">
+                    <div class="timeline-date-box">2024-2026</div>
+                    <div class="timeline-content">
+                        <h4>BTS SIO</h4>
+                        <p>Charles de Foucauld, Brest.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-date-box">2022-2024</div>
+                    <div class="timeline-content">
+                        <h4>Licence Informatique</h4>
+                        <p>Université de La Réunion.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-date-box">2021</div>
+                    <div class="timeline-content">
+                        <h4>Baccalauréat</h4>
+                        <p>Lycée Le Verger, La Réunion.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <br>
+
+        <div class="about-section">
+            <h3 class="section-title">Projet d'Avenir</h3>
+            <div class="graph-container">
+                <svg class="graph-lines" width="100%" height="100%"></svg>
+                
+                <div class="node start-node" id="node-bts" 
+                    style="top: 50%; left: 5%;"
+                    data-info="BTS Services Informatiques aux Organisations" data-duree="Fin en 2026">BTS SIO</div>
+
+                <div class="node branch-ubo" id="node-l3ubo" style="top: 20%; left: 30%;" 
+                    data-info="Licence Informatique - CDA (UBO)" data-duree="1 an">L3 UBO</div>
+                <div class="node branch-cesi" id="node-cesi" style="top: 50%; left: 30%;" 
+                    data-info="Bachelor Concepteur Développeur d’Applications" data-duree="1 an">CESI</div>
+                <div class="node branch-lp" id="node-lp" style="top: 80%; left: 30%;" 
+                    data-info="Licence pro Développeur Full Stack" data-duree="1 an">LP Full Stack</div>
+
+                <div class="node branch-master" id="node-iliade" style="top: 10%; left: 65%;" 
+                    data-info="Parcours Ingénierie du logiciel, applications aux données environnementales" data-duree="2 ans">Master ILIADE</div>
+                <div class="node branch-master" id="node-siia" style="top: 30%; left: 65%;" 
+                    data-info="Parcours Systèmes Interactifs, Intelligents et Autonomes" data-duree="2 ans">Master SIIA</div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<div id="graph-tooltip" class="glass-effect">
+    <h4 id="tooltip-title"></h4>
+    <p id="tooltip-duration"></p>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const svg = document.querySelector('.graph-lines');
+    const container = document.querySelector('.graph-container');
+    const tooltip = document.getElementById('graph-tooltip');
+    const nodes = document.querySelectorAll('.node');
+
+    function drawLine(startId, endId) {
+        const startEl = document.getElementById(startId);
+        const endEl = document.getElementById(endId);
+        const container = document.querySelector('.graph-container');
+        
+        if (!startEl || !endEl || !container) return;
+
+        // Calcul des positions relatives au conteneur
+        // x1 : On retire 2px pour bien coller à la bordure gauche
+        const x1 = startEl.offsetLeft + startEl.offsetWidth - 2;
+        // y1 : On retire 5px pour faire remonter le trait au milieu exact
+        const y1 = startEl.offsetTop + (startEl.offsetHeight / 2) - 8;
+
+        const x2 = endEl.offsetLeft - 2;
+        const y2 = endEl.offsetTop + (endEl.offsetHeight / 2) - 8;
+
+        const svg = document.querySelector('.graph-lines');
+        const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        const cp1x = x1 + (x2 - x1) / 2; 
+        const pathData = `M ${x1} ${y1} C ${cp1x} ${y1}, ${cp1x} ${y2}, ${x2} ${y2}`;
+        
+        path.setAttribute("d", pathData);
+        path.setAttribute("class", "graph-path");
+        svg.appendChild(path);
+    }
+
+    function initGraph() {
+        if (!svg) return;
+        svg.innerHTML = '';
+        drawLine('node-bts', 'node-l3ubo');
+        drawLine('node-bts', 'node-cesi');
+        drawLine('node-bts', 'node-lp');
+        drawLine('node-l3ubo', 'node-iliade');
+        drawLine('node-l3ubo', 'node-siia');
+    }
+
+    // On attend que les polices et le layout soient chargés
+    window.addEventListener('load', initGraph);
+    window.addEventListener('resize', initGraph);
+    // Petit fallback de sécurité
+    setTimeout(initGraph, 500);
+
+    // Tooltip
+    nodes.forEach(node => {
+        node.addEventListener('mouseenter', () => {
+            tooltip.style.display = 'block';
+            document.getElementById('tooltip-title').textContent = node.getAttribute('data-info');
+            document.getElementById('tooltip-duration').textContent = "Durée : " + node.getAttribute('data-duree');
+        });
+        node.addEventListener('mousemove', (e) => {
+            tooltip.style.left = (e.clientX + 15) + 'px';
+            tooltip.style.top = (e.clientY - tooltip.offsetHeight - 15) + 'px';
+        });
+        node.addEventListener('mouseleave', () => tooltip.style.display = 'none');
+    });
+});
+</script>
+
+
+<%- include('partials/footer') %>

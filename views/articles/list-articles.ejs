@@ -1,0 +1,19 @@
+<%- include('../partials/header') %>
+
+<main>
+    <h1>Articles & Veille Technologique</h1>
+    <p>Retrouvez ici l'ensemble de mes articles.</p>
+
+    <div class="articles-grid">
+        <% articles.forEach(function(article) { %>
+            <div class="article-card">
+                <img src="<%= article.image %>" alt="<%= article.titre %>" style="max-width: 200px;">
+                <h2><%= article.titre %></h2>
+                <p><%= article.resume %></p>
+                <a href="/article/<%= article.id %>">Lire l'article</a>
+            </div>
+        <% }); %>
+    </div>
+</main>
+
+<%- include('../partials/footer') %>

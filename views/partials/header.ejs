@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon Portfolio E5 - <%= pageTitle %></title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header id="main-header">
+        <nav>
+            <ul class="navbar">
+                <li><a href="/">Accueil</a></li>
+                <li><a href="/projets">Mes Projets</a></li>
+                <li><a href="/a-propos">A propos de moi</a></li>
+
+            </ul>
+        </nav>
+    </header>
+
+    <script>
+        let lastScrollTop = 0;
+        const header = document.getElementById('main-header');
+
+        window.addEventListener('scroll', () => {
+            let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            if (scrollTop > lastScrollTop && scrollTop > 50) {
+                // On scrolle vers le bas : on cache le header en le remontant
+                header.style.transform = 'translateY(-100%)';
+            } else {
+                // On scrolle vers le haut : on affiche le header
+                header.style.transform = 'translateY(0)';
+            }
+            lastScrollTop = scrollTop <= 0 ? 0 : scrollTop; // Pour la compatibilité mobile
+        });
+    </script>

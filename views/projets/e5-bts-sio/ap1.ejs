@@ -1,0 +1,125 @@
+<%- include('../../partials/header') %>
+<div class="halo-bg"></div>
+
+<style>
+    /* On ne garde ICI que ce qui est unique à cette page (la hauteur du serpentin) */
+    .serpentin-wrapper {
+        height: 1500px; 
+    }
+</style>
+
+<main class="e5-detail-container">
+
+    <div class="back-button-container">
+        <button onclick="history.back()" class="btn-back">
+            <span class="arrow">←</span> Retour
+        </button>
+    </div>
+    <div class="e5-title">
+        <h1 class="neon-text">Réalisations AP - 1ère Année</h1>
+        <p>GALAXY SWISS BOURDIN (GSB)</p>
+        <p>Novembre (2024) - Mars (2025)</p>
+
+        <div class="e5-title-details">
+            <p>Développement d'une solution Client Léger (Web) permettant aux visiteurs médicaux de saisir et suivre leurs fiches de frais de manière sécurisée.</p>
+        </div>
+    </div>
+    
+    
+    <div class="serpentin-wrapper">
+        <svg class="serpentin-svg" viewBox="0 0 1000 1500" preserveAspectRatio="none">
+            <path id="serpentin-path" 
+                  d="M 100 100 
+                     L 800 100 
+                     A 150 150 0 0 1 800 400 
+                     L 200 400 
+                     A 150 150 0 0 0 200 700 
+                     L 800 700
+                     A 150 150 0 0 1 800 1000
+                     L 200 1000" 
+                  fill="none" stroke="rgba(140, 0, 255, 0.4)" stroke-width="5" stroke-dasharray="15"/>
+        </svg>
+
+        <div class="serpentin-step" style="top: 100px;">
+            <div class="dot-section">
+                <div class="big-dot">1</div>
+                <span class="skill-title">Patrimoine</span>
+            </div>
+            <div class="linked-images-container" style="left: 440px;gap: 50px;">
+                <img src="/img/presentation/Image_Realisation/AP_1/Patrimoine/schema_relationnel.png" 
+                     class="zoomable" 
+                     data-skill="Gérer le patrimoine" 
+                     data-desc="Schéma relationnel MySQL pour la gestion GSB.">
+
+                <img src="/img/presentation/Image_Realisation/AP_1/Incident/interface_login.png" 
+                     class="zoomable" 
+                     data-skill="Gérer le patrimoine" 
+                     data-desc="Interface de connexion.">
+            </div>
+        </div>
+
+        <div class="serpentin-step" style="top: 290px; right: -23px; flex-direction: row-reverse;">
+            <div class="dot-section" style="flex-direction: row-reverse;">
+                <div class="big-dot">2</div>
+                <span class="skill-title">Incident</span>
+            </div>
+            <div class="linked-images-container" style="right: 480px;top: 140px;flex-direction: row-reverse;">
+                <img src="/img/presentation/Image_Realisation/AP_1/Incident/interface_login.png" 
+                     class="zoomable" 
+                     data-skill="Réponse aux incidents" 
+                     data-desc="Interface de connexion.">
+            </div>
+        </div>
+
+        <div class="serpentin-step" style="top: 554px;left: -18px;">
+            <div class="dot-section">
+                <div class="big-dot">3</div>
+                <span class="skill-title">Projet</span>
+            </div>
+            <div class="linked-images-container" style="left: 351px;top: 173px;gap: 50px;">
+                <img src="/img/presentation/Image_Realisation/AP_1/Projet/interface_gestion_utilisateurs.png" 
+                     class="zoomable" 
+                     data-skill="Travail en projet" 
+                     data-desc="Interface de gestion des utilisateurs.">
+                
+                <img src="/img/presentation/Image_Realisation/AP_1/Projet/interface_saisi_fiche_de_frais.png" 
+                     class="zoomable" 
+                     data-skill="Travail en projet" 
+                     data-desc="Interface de saisie de fiche de frais.">
+
+                <img src="/img/presentation/Image_Realisation/AP_1/Projet/interface_validation_fiche_de_frais.png" 
+                     class="zoomable" 
+                     data-skill="Travail en projet" 
+                     data-desc="Interface de validation de fiche de frais.">
+            </div>
+        </div>
+
+        <div class="serpentin-step" style="left: 1063px;top: 854px;">
+            <div class="dot-section" style="flex-direction: row-reverse;">
+                <div class="big-dot">4</div>
+                <span class="skill-title">Dev Pro</span>
+            </div>
+            <div class="linked-images-container" style="right: 1520px;top: 181px;flex-direction: row-reverse;">
+                <img src="/img/presentation/Image_Realisation/AP_1/Dev Pro/code_routeur_visiteur.png" 
+                     class="zoomable"
+                     data-skill="Dev Pro" 
+                     data-desc="Code du fichier routeur d'un visiteur.">
+            </div>
+        </div>
+
+
+        <div id="zoom-modal" class="modal">
+            <span class="close-modal">&times;</span>
+            <div class="modal-content-wrapper">
+                <div id="modal-skill-info" class="modal-side-text"></div>
+                <div class="modal-image-container">
+                    <img class="modal-content" id="img-zoom">
+                </div>
+            </div>
+        </div>
+
+
+    </div>
+</main>
+
+<%- include('../../partials/footer') %>
